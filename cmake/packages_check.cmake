@@ -31,14 +31,15 @@ elseif(COMPILER_TOOLCHAIN STREQUAL "clang")
     endif()
 endif()
 
-# Both Windows mpv targets render GPU frames directly into D3D11 textures.
+# GL and egl-angle keep the d3d11-egl hwdec interop: an ANGLE render context gets zero-copy d3d11va.
+# egl-angle-lib stays off, so libEGL.dll is loaded at runtime.
 set(mpv_render_options
     -Dd3d11=enabled
     -Dd3d-hwaccel=enabled
     -Dshaderc=enabled
     -Dspirv-cross=enabled
-    -Dgl=disabled
-    -Degl-angle=disabled
+    -Dgl=enabled
+    -Degl-angle=enabled
     -Degl-angle-lib=disabled
     -Degl-angle-win32=disabled
     -Dvulkan=disabled
