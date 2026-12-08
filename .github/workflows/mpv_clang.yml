@@ -157,6 +157,11 @@ jobs:
             test ! -L "$prefix"
             rm -rf "$prefix"
           done
+          # A cached checkout is never moved to a pinned commit, so drop it and let it clone again.
+          for package in vulkan-header vulkan; do
+            test ! -L "$PWD/src_packages/$package"
+            rm -rf "$PWD/src_packages/$package"
+          done
           test ! -L "$PWD/build_$BIT"
           test ! -L "$PWD/build_$BIT/packages/spirv-cross-prefix"
           rm -rf "$PWD/build_$BIT/packages/spirv-cross-prefix"
